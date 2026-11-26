@@ -77,8 +77,8 @@ def main():
     with open(meta_path, "w", encoding="utf-8") as mf:
         json.dump(metadata, mf, indent=2)
 
-    print(f"[INFO] Metadata salvo em: {meta_path}")
-    print(f"[INFO] Abrindo serial {args.port} em {args.baud} baud...")
+    print(f"[INFO] Metadata saved to: {meta_path}")
+    print(f"[INFO] Opening serial {args.port} at {args.baud} baud...")
 
     ser = serial.Serial(args.port, args.baud, timeout=2)
     time.sleep(2)
@@ -106,8 +106,8 @@ def main():
             "device_id"
         ])
 
-        print(f"[INFO] Coletando cenário: {args.scenario}")
-        print(f"[INFO] Duração: {args.duration} s")
+        print(f"[INFO] Collecting scenario: {args.scenario}")
+        print(f"[INFO] Duration: {args.duration} s")
 
         while time.time() - start < args.duration:
             raw = ser.readline().decode(errors="ignore").strip()
@@ -163,10 +163,10 @@ def main():
 
     ser.close()
 
-    print("[INFO] Coleta finalizada.")
-    print(f"[INFO] CSV salvo em: {csv_path}")
-    print(f"[INFO] Linhas válidas: {valid_rows}")
-    print(f"[INFO] Linhas inválidas: {invalid_rows}")
+    print("[INFO] Collection finished.")
+    print(f"[INFO] CSV saved to: {csv_path}")
+    print(f"[INFO] Valid rows: {valid_rows}")
+    print(f"[INFO] Invalid rows: {invalid_rows}")
 
 
 if __name__ == "__main__":
